@@ -4,23 +4,20 @@ var audi = [
     ["R3S1", "R3S2", "R3S3"]
 ];
 
-function printSeats() {
-    var seats = "";
+function showSeats() {
+    var allseats = "";
 
     for (var i = 0; i < audi.length; i++) {
-        var rowLine = "";
-
         for (var j = 0; j < audi[i].length; j++) {
-            rowLine += audi[i][j] + " ";
+            allseats += audi[i][j] + " ";
         }
-
-        seats += rowLine + "\n";
+        allseats += "\n";
     }
 
-    return seats;
+    console.log(allseats);
 }
 
-function allSeatsBooked() {
+function booked() {
     for (var i = 0; i < audi.length; i++) {
         for (var j = 0; j < audi[i].length; j++) {
             if (audi[i][j] !== "X") {
@@ -31,63 +28,47 @@ function allSeatsBooked() {
     return true;
 }
 
-// MAIN LOOP (this was missing)
-while (true) {
+function runBooking() {
 
-    if (allSeatsBooked()) {
-        console.log("All seats are booked.");
-        console.log("You cannot book any more seats.");
-        break;
+    if (booked()) {
+        console.log("All seats are booked. System closed.");
+        return;
     }
 
-    var selectedOption = prompt(
-        "Please select one of the following options:\n" +
-        "0. Exit\n" +
-        "1. Book your seat"
-    );
+    var option = prompt("0. Exit\n1. Book Seat");
 
-    if (selectedOption === "0") {
-        break;
+    if (option === "0") {
+        console.log("Exited");
+        return;
     }
 
-    else if (selectedOption === "1") {
-
-        console.log(printSeats());
-
-        var row;
-
-        for (;;) {
-            row = +prompt("Select row");
-
-            if (row >= 1 && row <= audi.length) {
-                break;
-            }
-  
-            console.log("Wrong row. Please enter a correct row.");
-        }
-
-        var col;
-
-        for (;;) {
-            col = +prompt("Select column");
-
-            if (col >= 1 && col <= audi[row - 1].length) {
-                break;
-            }
-
-            console.log("Wrong column. Please enter a correct column.");
-        }
-
-        if (audi[row - 1][col - 1] === "X") {
-            console.log("Seat already booked.");
-        } else {
-            audi[row - 1][col - 1] = "X";
-            console.log("Seat booked successfully.");
-            console.log(printSeats());
-        }
+    if (option !== "1") {
+        console.log("Invalid choice");
+        return;
     }
 
-    else {
-        console.log("Wrong input.");
+    showSeats();
+
+    var r = +prompt("Enter row (1-3)");
+    if (r < 1 || r > audi.length) {
+        console.log("Wrong row");
     }
+
+    var c = +prompt("Enter column (1-3)");
+    if (c < 1 || c > audi[r - 1].length) {
+        console.log("Wrong column");
+    }
+
+    if (audi[r - 1][c - 1] === "X") {
+        console.log("Already booked");
+    }
+
+    audi[r - 1][c - 1] = "X";
+    console.log("Seat booked successfully");
+
+    showSeats();
+
+    runBooking();
 }
+
+runBooking();
